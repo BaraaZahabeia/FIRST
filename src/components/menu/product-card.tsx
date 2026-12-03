@@ -96,7 +96,6 @@ export function ProductCard({ product, onAddToCart }: ProductCardProps) {
         <div className="flex items-center justify-between">
           <div className="flex items-baseline gap-1">
             <span className="font-playfair font-bold text-xl text-charcoal">{formatPrice(product.price)}</span>
-            <span className="text-sm text-gray-500">/ قطعة</span>
           </div>
           <Button variant="outline" size="sm" onClick={handleAddToCart} className="h-8 w-8 p-0 bg-charcoal text-white hover:bg-brand-yellow hover:text-charcoal shadow-[0_2px_0_#0A0A0A]">
             <Plus className="w-3 h-3" />

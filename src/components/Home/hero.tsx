@@ -4,6 +4,7 @@ import { ArrowRight, Coffee, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export function Hero() {
+
   return (
     <section className="relative overflow-hidden bg-white">
       {/* Decorative waves */}
