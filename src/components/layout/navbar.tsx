@@ -16,97 +16,120 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isDark, setIsDark] = useState(false);
+  const [cartOpen, setCartOpen] = useState(false);
   const location = useLocation();
 
   const { itemCount } = useCartStore();
   const cartCount = itemCount();
 
-  const toggleTheme = () => setIsDark((prev) => {
-    const next = !prev;
+  const toggleTheme = () => {
+    const next = !isDark;
+    setIsDark(next);
     document.documentElement.classList.toggle('dark', next);
-    return next;
-  });
+  };
 
   const toggleMobile = () => setIsOpen(!isOpen);
 
+  const closeCart = () => setCartOpen(false);
+
   return (
     <>
-      <header className="sticky top-0 z-50 bg-white border-b border-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex h-18 items-center justify-between">
-            <div className="flex items-center gap-4">
-              <Logo size="md" />
-              <nav className="hidden md:flex items-center gap-8 text-sm font-bold text-charcoal font-playfair">
-                {NAV_LINKS.map((link) => (
-                  <Link
-                    key={link.href}
-                    to={link.href}
-                    className={cn(
-                      'hover:text-brand-yellow transition-colors',
-                      location.pathname === link.href ? 'text-brand-yellow' : ''
-                    )}
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-              </nav>
+      <header className="sticky top-0 z-50">
+        <div className="relative">
+          <div className="absolute inset-0 w-full bg-white z-10" />
+          <div className="absolute inset-0 w-full bg-white z-20 organic-wave"></div>
+
+          <div className="relative z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex h-20 items-center justify-between py-2">
+              <div className="flex items-center gap-4">
+                <Logo size="md" />
+                <nav className="hidden md:flex items-center gap-8 text-sm font-bold text-charcoal font-playfair">
+                  {NAV_LINKS.map((link) => (
+                    <Link
+                      key={link.href}
+                      to={link.href}
+                      className={cn(
+                        'hover:text-brand-yellow transition-colors',
+                        location.pathname === link.href ? 'text-brand-yellow' : ''
+                      )}
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </nav>
+              </div>
+
+              <div className="hidden md:flex items-center gap-4">
+                <div className="flex w-80 items-center gap-2 rounded-full border border-brand-yellow bg-white px-4 py-2.5 shadow-sm focus-within:ring-2 focus:ring-brand-yellow transition-all">
+                  <Search className="w-4 h-4 text-gray-400" />
+                  <input
+                    type="text"
+                    placeholder="ابحث عن منتج..."
+                    className="flex-1 bg-transparent text-charcoal placeholder-gray-400 outline-none text-sm font-playfair"
+                  />
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={() => setIsSearchOpen(!isSearchOpen)}
+                  className="p-2 text-gray-500 hover:text-brand-yellow transition-colors"
+                  aria-label="بحث"
+                >
+                  <Search className="w-5 h-5" />
+                </button>
+
+                <button className="relative p-2 text-gray-500 hover:text-brand-yellow transition-colors" aria-label="المفضلة">
+                  <Heart className="w-5 h-5" />
+                  <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-brand-yellow" />
+                </button>
+
+                <button onClick={toggleTheme} className="p-2 text-gray-500 hover:text-brand-yellow transition-colors" aria-label="تغيير النمط">
+                  {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+                </button>
+
+                <button
+                  onClick={() => setCartOpen(true)}
+                  className="relative p-2 text-charcoal"
+                  aria-label="السلة"
+                >
+                  <ShoppingCart className="w-6 h-6" />
+                  {cartCount > 0 && (
+                    <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-brand-yellow text-charcoal text-[10px] font-bold">
+                      {cartCount}
+                    </span>
+                  )}
+                </button>
+
+                <button onClick={toggleMobile} className="md:hidden p-2 text-charcoal" aria-label="قائمة التنقل">
+                  <Menu className="w-5 h-5" />
+                </button>
+              </div>
             </div>
 
-            <div className="flex items-center gap-3">
-              <button
-                onClick={() => setIsSearchOpen(!isSearchOpen)}
-                className="p-2 text-gray-500 hover:text-brand-yellow transition-colors"
-                aria-label="بحث"
-              >
-                <Search className="w-5 h-5" />
-              </button>
-
-              <button className="relative p-2 text-gray-500 hover:text-brand-yellow transition-colors" aria-label="المفضلة">
-                <Heart className="w-5 h-5" />
-                <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-brand-yellow" />
-              </button>
-
-              <button onClick={toggleTheme} className="p-2 text-gray-500 hover:text-brand-yellow transition-colors" aria-label="تغيير النمط">
-                {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
-              </button>
-
-              <button className="relative p-0" aria-label="السلة">
-                <ShoppingCart className="w-6 h-6 text-charcoal" />
-                {cartCount > 0 && (
-                  <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-brand-yellow text-charcoal text-[10px] font-bold">
-                    {cartCount}
-                  </span>
-                )}
-              </button>
-
-              <button onClick={toggleMobile} className="md:hidden p-2 text-charcoal" aria-label="قائمة التنقل">
-                <Menu className="w-5 h-5" />
-              </button>
+            <div className="mt-4 flex justify-center">
+              <div className="flex w-full max-w-md items-center gap-2 rounded-full border border-brand-yellow bg-white px-4 py-2.5 shadow-sm focus-within:ring-2 focus:ring-brand-yellow transition-all">
+                <Search className="w-4 h-4 text-gray-400" />
+                <input
+                  type="text"
+                  placeholder="ابحث عن منتج..."
+                  className="flex-1 bg-transparent text-charcoal placeholder-gray-400 outline-none text-sm font-playfair"
+                />
+              </div>
             </div>
+
+            {isSearchOpen && (
+              <div className="border-t border-border bg-white px-4 sm:px-6 lg:px-8 py-3">
+                <button onClick={() => setIsSearchOpen(false)} className="text-charcoal hover:text-brand-yellow">
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+            )}
           </div>
-
-          <div className="mt-4 flex justify-center">
-            <div className="flex w-full max-w-md items-center gap-2 rounded-full border border-brand-yellow bg-white px-4 py-2.5 shadow-sm focus-within:ring-2 focus:ring-brand-yellow transition-all">
-              <Search className="w-4 h-4 text-gray-400" />
-              <input
-                type="text"
-                placeholder="ابحث عن منتج..."
-                className="flex-1 bg-transparent text-charcoal placeholder-gray-400 outline-none text-sm font-playfair"
-              />
-            </div>
-          </div>
-
-          {isSearchOpen && (
-            <div className="border-t border-border bg-white px-4 sm:px-6 lg:px-8 py-3">
-              <button onClick={() => setIsSearchOpen(false)} className="text-charcoal hover:text-brand-yellow">
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-          )}
         </div>
       </header>
 
-      <CartDrawer />
+      <CartDrawer isOpen={cartOpen} onClose={closeCart} />
       <MobileDrawer isOpen={isOpen} onClose={toggleMobile} isDark={isDark} />
     </>
   );
@@ -155,27 +178,17 @@ function MobileDrawer({ isOpen, onClose, isDark }: { isOpen: boolean; onClose: (
   );
 }
 
-function CartDrawer() {
+function CartDrawer({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const { items, total, removeItem, updateQuantity } = useCartStore();
-  const [isOpen, setIsOpen] = useState(false);
 
   return (
     <>
-      <button
-        onClick={() => setIsOpen(true)}
-        className="fixed bottom-6 right-6 z-50 md:flex items-center gap-2 px-5 py-3 bg-brand-yellow text-charcoal font-bold rounded-full shadow-xl hover:opacity-90 transition-all font-playfair"
-        aria-label="عرض السلة"
-      >
-        <ShoppingCart className="w-5 h-5" />
-        <span>السلة ({items.length})</span>
-      </button>
-
       <div className={`fixed inset-0 z-50 ${isOpen ? 'flex' : 'hidden'}`} aria-modal="true" role="dialog">
-        <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setIsOpen(false)} />
+        <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
         <div className="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl transform transition-transform duration-300 translate-x-0 flex flex-col border-l border-border">
           <div className="p-6 border-b border-border flex items-center justify-between">
             <h2 className="text-2xl font-playfair font-bold text-charcoal">سلة الطلب</h2>
-            <button onClick={() => setIsOpen(false)} className="p-2 text-gray-500 hover:text-charcoal">
+            <button onClick={onClose} className="p-2 text-gray-500 hover:text-charcoal">
               <X className="w-5 h-5" />
             </button>
           </div>
@@ -258,6 +271,15 @@ function CartDrawer() {
           </div>
         </div>
       </div>
+
+      <button
+        onClick={() => onClose()}
+        className="fixed bottom-8 right-8 z-50 md:flex items-center gap-2 px-5 py-3 bg-brand-yellow text-charcoal font-bold rounded-full shadow-xl hover:opacity-90 transition-all font-playfair"
+        aria-label="عرض السلة"
+      >
+        <ShoppingCart className="w-5 h-5" />
+        <span>السلة ({items.length})</span>
+      </button>
     </>
   );
 }
