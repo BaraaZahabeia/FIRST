@@ -1,6 +1,7 @@
 import { Hero } from '@/components/Home/hero';
 import { MenuGrid } from '@/components/Home/menu-grid';
 import { AboutSection } from '@/components/Home/about-section';
+import { ArcSelector } from '@/components/Home/arc-selector';
 import type { MenuItem } from '@/types/menu';
 
 const MOCK_PRODUCTS: MenuItem[] = [
@@ -101,6 +102,7 @@ export default function HomePage() {
     <>
       <Hero />
       <MenuGrid products={MOCK_PRODUCTS} />
+      <ArcSelector products={MOCK_PRODUCTS} />
       <AboutSection />
     </>
   );

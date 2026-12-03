@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import type { MenuItem } from '@/types/menu';
 import { ProductCard } from '@/components/menu/product-card';
+import { ProductQuickViewModal } from '@/components/menu/product-quick-view-modal';
 
 export function MenuGrid({ products, onAddToCart }: { products: MenuItem[]; onAddToCart?: (product: MenuItem) => void }) {
   const categories = [
@@ -14,6 +15,8 @@ export function MenuGrid({ products, onAddToCart }: { products: MenuItem[]; onAd
   ];
 
   const [activeCategory, setActiveCategory] = React.useState('all');
+  const [quickViewProduct, setQuickViewProduct] = React.useState<MenuItem | null>(null);
+  const [isQuickViewOpen, setIsQuickViewOpen] = React.useState(false);
 
   const filteredProducts = activeCategory === 'all'
     ? products
@@ -55,11 +58,24 @@ export function MenuGrid({ products, onAddToCart }: { products: MenuItem[]; onAd
               transition={{ duration: 0.4, delay: index * 0.05 }}
               whileHover={{ y: -5 }}
             >
-              <ProductCard product={product} onAddToCart={onAddToCart} />
+              <ProductCard product={product} onAddToCart={onAddToCart} onQuickView={() => {
+                setQuickViewProduct(product);
+                setIsQuickViewOpen(true);
+              }} />
             </motion.div>
           ))}
         </div>
       </div>
+
+      {isQuickViewOpen && quickViewProduct && (
+        <ProductQuickViewModal
+          product={quickViewProduct}
+          onClose={() => {
+            setIsQuickViewOpen(false);
+            setQuickViewProduct(null);
+          }}
+        />
+      )}
     </section>
   );
 }

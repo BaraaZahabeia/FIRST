@@ -32,7 +32,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-border">
+      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md wave-bottom border-b border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 items-center justify-between">
             <div className="flex items-center gap-4">
@@ -90,8 +90,8 @@ export default function Navbar() {
         {isSearchOpen && (
           <div className="border-b border-border bg-white px-4 sm:px-6 lg:px-8">
             <div className="flex items-center gap-3 py-3 max-w-7xl mx-auto">
-              <div className="flex w-full items-center gap-2 rounded-lg border border-brand-yellow bg-white px-3 py-2 focus-within:ring-2 focus:ring-brand-yellow">
-                <Search className="w-4 h-4 text-gray-400" />
+              <div className="flex w-full items-center gap-2 rounded-full border border-brand-yellow bg-white px-4 py-2 focus-within:ring-2 focus:ring-brand-yellow">
+                <Search className="w-4 h-4 text-brand-yellow" />
                 <input type="text" placeholder="ابحث عن منتج..." className="flex-1 bg-transparent text-charcoal placeholder-gray-400 outline-none sm:text-sm" />
               </div>
               <button onClick={() => setIsSearchOpen(false)} className="p-2 text-charcoal hover:text-brand-yellow" aria-label="إغلاق البحث">
@@ -154,6 +154,7 @@ function MobileDrawer({ isOpen, onClose, isDark }: { isOpen: boolean; onClose: (
 function CartDrawer() {
   const { items, total, removeItem, updateQuantity } = useCartStore();
   const [isOpen, setIsOpen] = useState(false);
+  const [fulfillment, setFulfillment] = useState<'pickup' | 'delivery'>('pickup');
 
   return (
     <>
@@ -203,15 +204,59 @@ function CartDrawer() {
                   </div>
                 ))}
 
-                <div className="mt-8 pt-6 border-t border-border">
+                <div className="mt-8 pt-6 border-t border-border space-y-4">
+                  <div className="p-4 rounded-xl bg-gray-soft border border-border">
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="font-bold text-charcoal">طريقة الاستلام</span>
+                    </div>
+                    <div className="flex gap-3">
+                      <button
+                        onClick={() => setFulfillment('pickup')}
+                        className={cn(
+                          'flex-1 py-3 rounded-xl border font-bold text-sm transition-all',
+                          fulfillment === 'pickup'
+                            ? 'bg-brand-yellow text-charcoal border-brand-yellow shadow-md'
+                            : 'bg-white text-charcoal border-border hover:bg-charcoal hover:text-white'
+                        )}
+                      >
+                        استلام من الفرع
+                      </button>
+                      <button
+                        onClick={() => setFulfillment('delivery')}
+                        className={cn(
+                          'flex-1 py-3 rounded-xl border font-bold text-sm transition-all',
+                          fulfillment === 'delivery'
+                            ? 'bg-brand-yellow text-charcoal border-brand-yellow shadow-md'
+                            : 'bg-white text-charcoal border-border hover:bg-charcoal hover:text-white'
+                        )}
+                      >
+                        توصيل
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2 mb-6">
+                    <input type="text" placeholder="كود خصم" className="flex-1 border border-border rounded-lg px-3 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-brand-yellow" />
+                  </div>
+
                   <div className="flex justify-between mb-2">
                     <span className="text-charcoal font-bold">المجموع</span>
                     <span className="font-playfair font-bold text-xl text-charcoal">{formatPrice(total())}</span>
                   </div>
-                  <div className="flex items-center gap-2 mb-6">
-                    <input type="text" placeholder="كود خصم" className="flex-1 border border-border rounded-lg px-3 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-brand-yellow" />
+                  {fulfillment === 'delivery' && (
+                    <div className="flex justify-between mb-2">
+                      <span className="text-sm text-gray-500">رسوم التوصيل</span>
+                      <span className="font-playfair font-bold text-xl text-charcoal">15 ريال</span>
+                    </div>
+                  )}
+                  <div className="pt-4 border-t border-border">
+                    <div className="flex items-center gap-2 text-sm text-gray-500 mb-2">
+                      <span>نقاط الولاء المكتسبة:</span>
+                      <span className="font-bold text-brand-yellow">{Math.floor(total() / 10)} نقطة</span>
+                    </div>
                   </div>
-                  <button className="w-full py-4 bg-brand-yellow text-charcoal font-bold font-playfair rounded-lg hover:opacity-90 transition-colors">إتمام الطلب</button>
+                  <button className="w-full py-4 bg-brand-yellow text-charcoal font-bold font-playfair rounded-xl hover:opacity-90 transition-colors">إتمام الطلب</button>
+                  <button className="w-full py-3 mt-3 text-charcoal font-bold hover:text-brand-yellow transition-colors">إلغاء السلة</button>
                 </div>
               </>
             )}
