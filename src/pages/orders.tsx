@@ -1,6 +1,3 @@
-import * as React from 'react';
-import { cn } from '@/lib/utils';
-
 const ORDERS = [
   {
     id: '#FC-1001',
@@ -36,6 +33,13 @@ const STATUS_LABELS: Record<string, string> = {
   cancelled: 'ملغي',
 };
 
+const STATUS_COLORS: Record<string, string> = {
+  preparing: 'text-orange-600',
+  completed: 'text-green-600',
+  cancelled: 'text-red-600',
+  pending: 'text-gray-600',
+};
+
 export default function OrdersPage() {
   const [activeTab, setActiveTab] = React.useState<'all' | 'preparing' | 'completed' | 'cancelled'>('all');
 
@@ -50,23 +54,22 @@ export default function OrdersPage() {
 
   return (
     <div className="min-h-screen bg-white">
-      <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-        <div className="text-center mb-16">
+      <section className="py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+        <div className="text-center mb-20">
           <h1 className="text-5xl font-playfair font-bold text-charcoal mb-4">طلباتي</h1>
           <p className="text-lg text-gray-600">تتبع طلباتك وإدارة سجل المشتريات الخاصة بك.</p>
         </div>
 
-        <div className="flex gap-3 overflow-x-auto pb-8 scrollbar-hidden">
+        <div className="flex gap-3 overflow-x-auto pb-12 scrollbar-hidden">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as any)}
-              className={cn(
-                'whitespace-nowrap px-5 py-2 rounded-full text-sm font-bold transition-colors border',
+              className={`whitespace-nowrap px-5 py-2 rounded-full text-sm font-bold transition-colors border ${
                 activeTab === tab.id
                   ? 'bg-brand-yellow text-charcoal border-brand-yellow shadow-md'
                   : 'border-border text-gray-500 hover:bg-charcoal hover:text-white'
-              )}
+              }`}
             >
               {tab.label}
             </button>
@@ -74,24 +77,24 @@ export default function OrdersPage() {
         </div>
 
         {filtered.length === 0 ? (
-          <div className="text-center py-20">
+          <div className="text-center py-32">
             <p className="text-gray-500 text-lg">لا توجد طلبات في هذا القسم.</p>
           </div>
         ) : (
-          <div className="space-y-4">
+          <div className="space-y-5">
             {filtered.map((order) => (
-              <div key={order.id} className="bg-white border border-border rounded-2xl p-6 flex items-center justify-between gap-4">
+              <div key={order.id} className="bg-white border border-border rounded-[32px] p-6 flex items-center justify-between gap-4">
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 mb-1">
+                  <div className="flex items-center gap-2 mb-2">
                     <span className="font-playfair font-bold text-charcoal">{order.id}</span>
-                    <span className="text-xs font-bold px-2 py-0.5 rounded-full border">
+                    <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full border">
                       {order.type === 'delivery' ? 'توصيل' : 'استلام'}
                     </span>
                   </div>
                   <p className="text-sm text-gray-600 mb-3">{order.items.join(' • ')}</p>
                   <div className="flex items-center gap-3">
-                    <span className="text-sm text-gray-500">{order.createdAt}</span>
-                    <span className={`text-sm font-bold ${STATUS_COLORS[order.status]}`}>
+                    <span className="text-sm text-gray-500 font-playfair">{order.createdAt}</span>
+                    <span className={`text-sm font-bold font-playfair ${STATUS_COLORS[order.status]}`}>
                       {STATUS_LABELS[order.status]}
                     </span>
                   </div>
@@ -108,9 +111,4 @@ export default function OrdersPage() {
   );
 }
 
-const STATUS_COLORS: Record<string, string> = {
-  preparing: 'text-orange-600',
-  completed: 'text-green-600',
-  cancelled: 'text-red-600',
-  pending: 'text-gray-600',
-};
+import * as React from 'react';

@@ -9,55 +9,55 @@ export function Hero() {
   const floatX = useTransform(scrollY, [0, 1000], [0, 20]);
 
   return (
-    <section className="relative overflow-hidden bg-charcoal text-white">
-      <div className="absolute inset-0 z-0">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1400px] h-[700px] bg-brand-yellow/10 rounded-full blur-[140px]" />
-        <div className="absolute bottom-0 right-1/2 translate-x-1/2 w-[1000px] h-[500px] bg-brand-yellow/10 rounded-full blur-[140px]" />
-      </div>
+    <section className="relative overflow-hidden bg-white">
+      {/* Decorative waves */}
+      <div className="absolute top-0 left-0 w-full h-[200px] bg-brand-yellow" />
+      <div className="absolute top-[-100px] left-0 w-full h-[300px] bg-charcoal -skew-y-12" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-40">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-36">
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
           <div className="space-y-8">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-yellow text-charcoal text-xs font-bold font-playfair uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-yellow text-charcoal text-[11px] font-bold font-playfair uppercase tracking-widest">
               HIGH STANDARDS
             </div>
             <motion.h1
-              className="text-5xl lg:text-7xl font-bold leading-tight mb-6"
+              className="text-5xl lg:text-7xl font-bold leading-tight mb-6 text-charcoal"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.7 }}
             >
               فيرست كافيه <br />
               <span className="text-brand-yellow">مذاق استثنائي بمعايير عالية</span>
             </motion.h1>
             <motion.p
-              className="text-lg text-gray-300 max-w-lg leading-relaxed mb-10"
+              className="text-lg text-gray-600 max-w-md leading-relaxed mb-10"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
+              transition={{ duration: 0.7, delay: 0.1 }}
             >
-              قهوة مختصة محضرة بعناية فائقة، حبوب مختارة من أفضل المزارع، وتجربة فريدة لا تُ忘ُ في كل زيارة لمقهى فيرست.
+              قهوة مختصة محضرة بعناية فائقة، حبوب مختارة من أفضل المزارع، وتجربة فريدة لا تُنسى
+              في كل زيارة لمقهى فيرست.
             </motion.p>
             <motion.div
               className="flex flex-col sm:flex-row gap-4"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
+              transition={{ duration: 0.7, delay: 0.2 }}
             >
-              <Button size="lg" asChild className="w-full sm:w-auto">
-                <Link to="/menu">تصفح المنيو <ArrowRight className="w-4 h-4 ml-1" /></Link>
+              <Button size="lg" variant="secondary" asChild>
+                <Link to="/menu">ابدأ الطلب الآن <ArrowRight className="w-4 h-4 ml-1.5" /></Link>
               </Button>
-              <Button variant="outline" size="lg" asChild className="w-full sm:w-auto">
-                <Link to="/">اطلب الآن <ArrowRight className="w-4 h-4 ml-1" /></Link>
+              <Button variant="outline" size="lg" asChild>
+                <Link to="/menu">تصفح المنيو <ArrowRight className="w-4 h-4 ml-1.5" /></Link>
               </Button>
             </motion.div>
 
-            <div className="mt-12 flex items-center gap-6 border-t border-white/10 pt-8">
-              <div className="flex items-center gap-2 text-white/80 text-sm">
+            <div className="mt-12 flex items-center gap-6 border-t border-border/30 pt-8">
+              <div className="flex items-center gap-2.5 text-charcoal/80 text-sm font-playfair">
                 <Coffee className="w-4 h-4 text-brand-yellow" />
                 <span>حبوب مختصة 100%</span>
               </div>
-              <div className="flex items-center gap-2 text-white/80 text-sm">
+              <div className="flex items-center gap-2.5 text-charcoal/80 text-sm font-playfair">
                 <Clock className="w-4 h-4 text-brand-yellow" />
                 <span>تحضير طازج يومياً</span>
               </div>
@@ -65,35 +65,24 @@ export function Hero() {
           </div>
 
           <div className="relative hidden lg:block">
-            <div className="relative h-[560px] w-full flex items-center justify-center">
-              <motion.div
-                className="relative z-10 w-48 h-64 bg-white/10 backdrop-blur-md rounded-3xl border border-white/10 shadow-2xl flex items-center justify-center overflow-hidden"
-                style={{ y: floatY, x: floatX }}
-                animate={{ y: [0, -20, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-              >
-                <img src="https://images.unsplash.com/photo-1447933601403-0c698cde376a?w=800&q=80" alt="قهوة مختصة" className="w-full h-full object-cover" />
-              </motion.div>
-              <motion.div
-                className="absolute -bottom-12 -right-12 w-32 h-40 bg-brand-yellow rounded-3xl shadow-2xl"
-                animate={{ y: [0, 15, 0] }}
-                transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-              />
-              <motion.div
-                className="absolute -top-12 -left-12 w-20 h-24 bg-white/20 rounded-3xl shadow-2xl backdrop-blur-sm"
-                animate={{ y: [0, -15, 0] }}
-                transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
+            <div className="relative h-[520px]">
+              <div className="absolute inset-0 bg-gradient-to-b from-charcoal via-charcoal/60 to-transparent rounded-[40px]" />
+              <motion.img
+                src="https://images.unsplash.com/photo-1447933601403-0c698cde376a?w=900&q=80"
+                alt="قهوة مختصة"
+                className="w-full h-full object-cover rounded-[40px] shadow-2xl border-4 border-white"
+                initial={{ scale: 0.95, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 0.8 }}
               />
             </div>
-            <div className="absolute bottom-6 left-6 flex items-center gap-3 bg-white/10 backdrop-blur-md px-4 py-3 rounded-2xl border border-white/20 shadow-xl">
-              <div className="w-10 h-10 rounded-full bg-brand-yellow flex items-center justify-center text-charcoal font-bold text-lg">5.0</div>
-              <div>
-                <div className="text-white font-bold text-sm">تقييم العملاء</div>
-                <div className="flex items-center gap-1 text-yellow-400 text-xs">
-              {[1, 2, 3, 4, 5].map((i) => (
-                <Star key={i} className="w-4 h-4 fill-yellow-400" />
-              ))}
-            </div>
+            <div className="absolute bottom-8 left-8 flex items-center gap-3 bg-white/95 backdrop-blur px-5 py-3 rounded-[20px] border border-white shadow-xl">
+              <div className="w-10 h-10 rounded-full bg-brand-yellow flex items-center justify-center text-charcoal font-bold text-lg font-playfair">
+                5.0
+              </div>
+              <div className="ltr">
+                <div className="text-charcoal font-bold text-sm font-playfair">تقييم العملاء</div>
+                <div className="text-brand-yellow text-[10px] font-bold">★★★★★</div>
               </div>
             </div>
           </div>

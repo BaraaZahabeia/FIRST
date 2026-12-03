@@ -5,10 +5,13 @@ export type CartItem = {
   id: string;
   productId: string;
   name: string;
+  nameAr: string;
   price: number;
   quantity: number;
   image?: string;
   size?: 'small' | 'medium' | 'large';
+  milk?: string;
+  sweetness?: 'none' | 'light' | 'normal' | 'extra';
   extras?: string[];
 };
 
@@ -26,7 +29,7 @@ export const useCartStore = create<CartState>()(
   persist(
     (set, get) => ({
       items: [],
-      addItem: (item) => {
+      addItem: (item: Omit<CartItem, 'quantity'> & { quantity?: number }) => {
         const existing = get().items.find((i) => i.productId === item.productId && i.size === item.size);
         if (existing) {
           set({
@@ -40,10 +43,10 @@ export const useCartStore = create<CartState>()(
           set({ items: [...get().items, { ...item, quantity: item.quantity ?? 1 }] });
         }
       },
-      removeItem: (productId) => {
+      removeItem: (productId: string) => {
         set({ items: get().items.filter((i) => i.productId !== productId) });
       },
-      updateQuantity: (productId, quantity) => {
+      updateQuantity: (productId: string, quantity: number) => {
         if (quantity <= 0) {
           get().removeItem(productId);
           return;
@@ -58,6 +61,6 @@ export const useCartStore = create<CartState>()(
       itemCount: () => get().items.reduce((acc, i) => acc + i.quantity, 0),
       total: () => get().items.reduce((acc, i) => acc + i.price * i.quantity, 0),
     }),
-    { name: 'first-cafe-cart' }
+    { name: 'first-cafe-v2-cart' }
   )
 );

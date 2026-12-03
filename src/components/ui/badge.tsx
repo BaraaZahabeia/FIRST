@@ -1,12 +1,6 @@
-import * as React from 'react';
 import { cn } from '@/lib/utils';
 
-interface BadgeProps extends React.HTMLAttributes<HTMLDivElement> {
-  variant?: 'default' | 'secondary' | 'success';
-  className?: string;
-}
-
-export function Badge({ className, variant = 'default', ...props }: BadgeProps) {
+export function Badge({ className, variant = 'default', ...props }: React.HTMLAttributes<HTMLDivElement> & { variant?: 'default' | 'secondary' | 'success' }) {
   const variants = {
     default: 'bg-charcoal text-white',
     secondary: 'bg-gray-soft text-charcoal border border-border',
@@ -16,7 +10,7 @@ export function Badge({ className, variant = 'default', ...props }: BadgeProps) 
   return (
     <div
       className={cn(
-        'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider whitespace-nowrap',
+        'inline-flex items-center rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap font-playfair',
         variants[variant],
         className
       )}

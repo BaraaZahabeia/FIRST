@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import Navbar from '@/components/layout/navbar';import HomePage from '@/pages/home';
+import Navbar from '@/components/layout/navbar';
+import HomePage from '@/pages/home';
 import MenuPage from '@/pages/menu';
 import LoyaltyPage from '@/pages/loyalty';
 import OrdersPage from '@/pages/orders';

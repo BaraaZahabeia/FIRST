@@ -8,9 +8,9 @@ export type MenuItem = {
   image: string;
   category: 'hot' | 'cold' | 'specialty' | 'desserts';
   sizes: { label: string; priceModifier: number }[];
-  extras?: string[];
+  milkOptions?: string[];
   isPopular?: boolean;
-  isFavorite?: boolean;
+  isSignature?: boolean;
 };
 
 export type Order = {

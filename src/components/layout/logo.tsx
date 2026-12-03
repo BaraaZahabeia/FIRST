@@ -1,11 +1,13 @@
+import { cn } from '@/lib/utils';
+
 const LogoMark = () => (
-  <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <rect width="40" height="40" rx="12" fill="#FFD100" />
-    <path d="M10 30Q10 8 20 8Q30 8 30 30" stroke="#0A0A0A" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-    <path d="M18 12L20 26L22 12" stroke="#0A0A0A" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-    <path d="M18 19L20 21L22 19" stroke="#0A0A0A" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-    <path d="M14 26Q16 24 18 26M22 26Q20 24 18 26" stroke="#0A0A0A" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-    <path d="M16 32Q18 30 20 32Q22 30 24 32" stroke="#0A0A0A" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+  <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="44" height="44" rx="14" fill="#FFD100" />
+    <path d="M11 33Q11 9 22 9Q33 9 33 33" stroke="#0A0A0A" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M20 13L22 29L24 13" stroke="#0A0A0A" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M20 21L22 23L24 21" stroke="#0A0A0A" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M15 29Q17 27 19 29M25 29Q23 27 19 29" stroke="#0A0A0A" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M17 35Q19 33 21 35Q23 33 25 35" stroke="#0A0A0A" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
@@ -22,7 +24,7 @@ export function Logo({ size = 'md', className }: LogoProps) {
   };
 
   return (
-    <div className={`flex items-center gap-2 cursor-pointer select-none ${className ?? ''}`}>
+    <div className={cn('flex items-center gap-2.5 cursor-pointer select-none', className)}>
       <div className={sizes[size]}>
         <LogoMark />
       </div>
@@ -30,7 +32,7 @@ export function Logo({ size = 'md', className }: LogoProps) {
         <div className="text-charcoal font-playfair font-bold text-xl tracking-tight leading-none">
           FIRST café
         </div>
-        <div className="text-[10px] uppercase tracking-wider text-charcoal font-bold leading-none">
+        <div className="text-[9px] uppercase tracking-widest text-charcoal font-bold leading-none">
           HIGH STANDARDS
         </div>
       </div>

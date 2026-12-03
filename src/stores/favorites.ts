@@ -20,6 +20,6 @@ export const useFavoritesStore = create<FavoritesState>()(
       },
       isFavorite: (id) => get().ids.includes(id),
     }),
-    { name: 'first-cafe-favorites' }
+    { name: 'first-cafe-v2-favorites' }
   )
 );

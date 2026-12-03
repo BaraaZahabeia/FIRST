@@ -1,5 +1,5 @@
 {
-  "rewrites": [{ "source": "/((?!img/|logo.jpg|sw.js|manifest.webmanifest|_next|api|favicon.ico).*)", "destination": "/index.html" }],
+  "rewrites": [{ "source": "/((?!api|_next|favicon.ico).*)", "destination": "/index.html" }],
   "headers": [
     {
       "source": "/(.*)",
@@ -8,6 +8,5 @@
         { "key": "X-Frame-Options", "value": "DENY" }
       ]
     }
-  ],
-  "crons": []
+  ]
 }
