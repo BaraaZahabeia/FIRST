@@ -1,12 +1,9 @@
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Coffee, Clock, Star } from 'lucide-react';
+import { ArrowRight, Coffee, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export function Hero() {
-  const scrollY = useMotionValue(0);
-  const floatY = useSpring(scrollY, { stiffness: 100, damping: 20 });
-  const floatX = useTransform(scrollY, [0, 1000], [0, 20]);
 
   return (
     <section className="relative overflow-hidden bg-white">

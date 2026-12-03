@@ -58,10 +58,7 @@ export function MenuGrid({ products, onAddToCart }: { products: MenuItem[]; onAd
               transition={{ duration: 0.4, delay: index * 0.05 }}
               whileHover={{ y: -5 }}
             >
-              <ProductCard product={product} onAddToCart={onAddToCart} onQuickView={() => {
-                setQuickViewProduct(product);
-                setIsQuickViewOpen(true);
-              }} />
+              <ProductCard product={product} onAddToCart={onAddToCart} />
             </motion.div>
           ))}
         </div>

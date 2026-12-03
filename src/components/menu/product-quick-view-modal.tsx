@@ -150,6 +150,7 @@ export function ProductQuickViewModal({ product, onClose }: ProductQuickViewModa
                     id: product.id,
                     productId: product.id,
                     name: product.nameAr,
+                    nameAr: product.nameAr,
                     price,
                     quantity,
                     image: product.image,

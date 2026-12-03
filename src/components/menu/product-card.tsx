@@ -12,10 +12,9 @@ import { cn, formatPrice } from '@/lib/utils';
 interface ProductCardProps {
   product: MenuItem;
   onAddToCart?: (product: MenuItem) => void;
-  onQuickView?: (product: MenuItem) => void;
 }
 
-export function ProductCard({ product, onAddToCart, onQuickView }: ProductCardProps) {
+export function ProductCard({ product, onAddToCart }: ProductCardProps) {
   const { addItem } = useCartStore();
   const { toggle, isFavorite } = useFavoritesStore();
   const [isQuickViewOpen, setIsQuickViewOpen] = useState(false);
